@@ -53,7 +53,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new appointment' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_appointment_dto_1.CreateAppointmentDto]),
@@ -62,7 +62,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Update an appointment status' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),

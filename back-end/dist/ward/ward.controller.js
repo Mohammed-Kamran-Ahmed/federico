@@ -61,7 +61,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new ward' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_ward_dto_1.CreateWardDto]),
@@ -87,7 +87,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('bed'),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new bed' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_ward_dto_1.CreateBedDto]),
@@ -96,7 +96,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)('bed/:bedId'),
     (0, swagger_1.ApiOperation)({ summary: 'Update bed status' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Param)('bedId')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),

@@ -25,7 +25,7 @@ export class BillingController {
 
   @Post('services')
   @ApiOperation({ summary: 'Create a new billable service' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createService(@Body() service: CreateServiceDto) {
     return this.billingService.createService(service);
   }
@@ -40,7 +40,7 @@ export class BillingController {
 
   @Post('ledger')
   @ApiOperation({ summary: 'Create a ledger for an admission' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createLedger(@Body() ledger: CreateLedgerDto) {
     const result = this.billingService.createLedger(ledger);
     this.logger.log(`📔 LEDGER CREATED  id=${result.ledger_id}  admission_id=${result.admission_id}`);
@@ -57,7 +57,7 @@ export class BillingController {
 
   @Post('ledger/entry')
   @ApiOperation({ summary: 'Add a ledger entry' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   addLedgerEntry(@Body() entry: CreateLedgerEntryDto) {
     const result = this.billingService.addLedgerEntry(entry);
     this.logger.log(`➕ LEDGER ENTRY ADDED  ledger_id=${result.ledger_id}  service_id=${result.service_id}  amount=${result.amount}`);
@@ -74,7 +74,7 @@ export class BillingController {
 
   @Post('payments')
   @ApiOperation({ summary: 'Create a new payment' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createPayment(@Body() payment: CreatePaymentDto) {
     const result = this.billingService.createPayment(payment);
     this.logger.log(`💳 PAYMENT CREATED  id=${result.payment_id}  ledger_id=${result.ledger_id}  amount=${result.amount_paid}`);
@@ -84,7 +84,7 @@ export class BillingController {
   // Discharge Summary
   @Post('discharge-summary')
   @ApiOperation({ summary: 'Create a discharge summary' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createSummary(@Body() summary: CreateDischargeSummaryDto) {
     const result = this.billingService.createDischargeSummary(summary);
     this.logger.log(`📄 DISCHARGE SUMMARY CREATED  id=${result.summary_id}  admission_id=${result.admission_id}`);

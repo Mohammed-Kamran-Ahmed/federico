@@ -72,7 +72,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('services'),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new billable service' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [billing_dto_1.CreateServiceDto]),
@@ -90,7 +90,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('ledger'),
     (0, swagger_1.ApiOperation)({ summary: 'Create a ledger for an admission' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [billing_dto_1.CreateLedgerDto]),
@@ -108,7 +108,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('ledger/entry'),
     (0, swagger_1.ApiOperation)({ summary: 'Add a ledger entry' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [billing_dto_1.CreateLedgerEntryDto]),
@@ -125,7 +125,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('payments'),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new payment' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [billing_dto_1.CreatePaymentDto]),
@@ -134,7 +134,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('discharge-summary'),
     (0, swagger_1.ApiOperation)({ summary: 'Create a discharge summary' }),
-    (0, roles_decorator_1.Roles)('ADMIN', 'SUPER_USER'),
+    (0, roles_decorator_1.Roles)('SUPER_USER'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [billing_dto_1.CreateDischargeSummaryDto]),

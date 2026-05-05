@@ -23,7 +23,7 @@ export class RequestController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new appointment' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   create(@Body() appointment: CreateAppointmentDto) {
     const result = this.requestService.create(appointment);
     this.logger.log(
@@ -34,7 +34,7 @@ export class RequestController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update an appointment status' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   update(@Param('id') id: string, @Body() update: UpdateAppointmentDto) {
     const result = this.requestService.update(+id, update);
     const keys = Object.keys(update).join(', ');

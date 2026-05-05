@@ -28,7 +28,7 @@ export class DoctorController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new doctor' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createDoctor(@Body() doctor: CreateDoctorDto) {
     const result = this.doctorService.createDoctor(doctor);
     this.logger.log(`✅ CREATED DOCTOR  id=${result.doctor_id}  name="${result.name}"`);
@@ -37,14 +37,14 @@ export class DoctorController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update a doctor' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   updateDoctor(@Param('id') id: string, @Body() doctor: UpdateDoctorDto) {
     return this.doctorService.updateDoctor(+id, doctor);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a doctor' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   deleteDoctor(@Param('id') id: string) {
     return this.doctorService.deleteDoctor(+id);
   }
@@ -66,7 +66,7 @@ export class DoctorController {
 
   @Post('availability')
   @ApiOperation({ summary: 'Create a new doctor availability' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createAvailability(@Body() availability: CreateDoctorAvailabilityDto) {
     const result = this.doctorService.createAvailability(availability);
     this.logger.log(`✅ CREATED AVAILABILITY  id=${result.availability_id}  doctor_id=${result.doctor_id}`);
@@ -75,7 +75,7 @@ export class DoctorController {
 
   @Delete('availability/:id')
   @ApiOperation({ summary: 'Delete a doctor availability' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   deleteAvailability(@Param('id') id: string) {
     return this.doctorService.deleteAvailability(+id);
   }

@@ -21,7 +21,7 @@ export class WardController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new ward' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createWard(@Body() ward: CreateWardDto) {
     const result = this.wardService.createWard(ward);
     this.logger.log(`✅ CREATED WARD  id=${result.ward_id}  name="${result.ward_name}"`);
@@ -45,7 +45,7 @@ export class WardController {
 
   @Post('bed')
   @ApiOperation({ summary: 'Create a new bed' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createBed(@Body() bed: CreateBedDto) {
     const result = this.wardService.createBed(bed);
     this.logger.log(`✅ CREATED BED  id=${result.bed_id}  ward_id=${result.ward_id}  number=${result.bed_number}`);
@@ -54,7 +54,7 @@ export class WardController {
 
   @Put('bed/:bedId')
   @ApiOperation({ summary: 'Update bed status' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   updateBedStatus(
     @Param('bedId') bedId: string,
     @Body() body: UpdateBedStatusDto,

@@ -31,7 +31,7 @@ export class AdmissionController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new admission' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   create(@Body() createAdmissionDto: CreateAdmissionDto) {
     const result = this.admissionService.create(createAdmissionDto);
     this.logger.log(
@@ -42,7 +42,7 @@ export class AdmissionController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update admission details' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   update(@Param('id') id: string, @Body() update: UpdateAdmissionDto) {
     const result = this.admissionService.update(+id, update);
     const keys = Object.keys(update).join(', ');

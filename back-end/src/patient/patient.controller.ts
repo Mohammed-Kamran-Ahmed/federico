@@ -29,7 +29,7 @@ export class PatientController {
   @Post()
   @ApiOperation({ summary: 'Register a new patient' })
   @ApiResponse({ status: 201, description: 'Patient successfully created' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   create(@Body() createPatientDto: CreatePatientDto) {
     const result = this.patientService.create(createPatientDto);
     this.logger.log(`✅ REGISTERED  patient_id=${result.patient_id}  name="${result.name}"`);
@@ -38,14 +38,14 @@ export class PatientController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update patient information' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   update(@Param('id') id: string, @Body() updatePatient: UpdatePatientDto) {
     return this.patientService.update(id, updatePatient);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a patient' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   remove(@Param('id') id: string) {
     return this.patientService.remove(id);
   }
@@ -67,7 +67,7 @@ export class PatientController {
 
   @Post('insurance')
   @ApiOperation({ summary: 'Add insurance for a patient' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createInsurance(@Body() insurance: CreatePatientInsuranceDto) {
     const result = this.patientService.createInsurance(insurance);
     this.logger.log(`✅ INSURANCE ADDED  insurance_id=${result.insurance_id}  patient_id=${result.patient_id}`);

@@ -22,7 +22,7 @@ export class InventoryController {
 
   @Post('items')
   @ApiOperation({ summary: 'Add a new inventory item' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createItem(@Body() item: CreateInventoryItemDto) {
     const result = this.inventoryService.createItem(item);
     this.logger.log(`✅ ITEM CREATED  id=${result.item_id}  name="${result.item_name}"`);
@@ -31,7 +31,7 @@ export class InventoryController {
 
   @Put('items/:id')
   @ApiOperation({ summary: 'Update inventory item' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   updateItem(@Param('id') id: string, @Body() update: UpdateInventoryItemDto) {
     return this.inventoryService.updateItem(+id, update);
   }
@@ -46,7 +46,7 @@ export class InventoryController {
 
   @Post('requests')
   @ApiOperation({ summary: 'Create a purchase request' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   createRequest(@Body() request: CreatePurchaseRequestDto) {
     const result = this.inventoryService.createRequest(request);
     this.logger.log(`✅ REQUEST CREATED  id=${result.request_id}  item_id=${result.item_id}`);
@@ -55,7 +55,7 @@ export class InventoryController {
 
   @Put('requests/:id')
   @ApiOperation({ summary: 'Update purchase request status' })
-  @Roles('ADMIN', 'SUPER_USER')
+  @Roles('SUPER_USER')
   updateRequest(@Param('id') id: string, @Body() update: UpdatePurchaseRequestDto) {
     return this.inventoryService.updateRequest(+id, update);
   }
